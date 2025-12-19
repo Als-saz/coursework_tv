@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Рекламный блок — ALEXEYSHOW</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <h1 class="mb-3" th:text="${form.id == null ? 'Добавить рекламу' : 'Редактировать рекламу'}"></h1>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+    <form th:action="@{/adblocks}" method="post" class="card p-3">
+        <input type="hidden" name="id" th:value="${form.id}">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Эфир</label>
+                <select class="form-select" name="broadcastId" id="broadcastSelect" required>
+                    <option value="">—</option>
+                    <option th:each="b : ${broadcasts}"
+                            th:value="${b.id}"
+                            th:selected="${form.broadcastId} == ${b.id}"
+                            th:text="${(b.program != null ? b.program.title : 'Без передачи') + ' — ' + #temporals.format(b.airDate,'dd.MM') + ' ' + #temporals.format(b.startTime,'HH:mm')}"></option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Партнёр</label>
+                <input class="form-control" type="text" name="partner" th:value="${form.partner}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Длительность</label>
+                <select class="form-select" name="durationSeconds">
+                    <option th:value="15" th:selected="${form.durationSeconds == 15}">15 секунд</option>
+                    <option th:value="30" th:selected="${form.durationSeconds == 30 || form.durationSeconds == null}">30 секунд</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Доход, ₽</label>
+                <input class="form-control" type="number" step="0.01" name="revenue" th:value="${form.revenue}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Слоты (можно несколько)</label>
+                <div class="d-flex flex-wrap gap-2">
+                    <div class="form-check" th:each="s,iter : ${slots}">
+                        <input class="form-check-input" type="checkbox" name="slotTimes"
+                               th:id="${'slot-' + iter.index}"
+                               th:value="${s}"
+                               th:checked="${(form.slotTimes != null && form.slotTimes.contains(s)) or (form.slotTime != null && form.slotTime == s)}">
+                        <label class="form-check-label" th:for="${'slot-' + iter.index}"
+                               th:text="${#temporals.format(s,'HH:mm')}"></label>
+                    </div>
+                </div>
+                <small class="text-muted">Свободные слоты внутри выбранного эфира; при выборе нескольких создадим несколько одинаковых блоков.</small>
+            </div>
+        </div>
+        <div class="mt-3 d-flex justify-content-between">
+            <a class="btn btn-outline-light" th:href="@{/adblocks}">Назад</a>
+            <button class="btn btn-primary" type="submit">Сохранить</button>
+        </div>
+    </form>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const select = document.getElementById('broadcastSelect');
+    if (select) {
+        select.addEventListener('change', function () {
+            const url = new URL(window.location.href);
+            url.searchParams.set('broadcastId', this.value);
+            window.location.href = url.toString();
+        });
+    }
+</script>
+</body>
+</html>

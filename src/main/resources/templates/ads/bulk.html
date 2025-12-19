@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Пакет рекламы — ALEXEYSHOW</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h1 class="mb-0">Добавить блок рекламы</h1>
+        <a class="btn btn-outline-primary" th:href="@{/adblocks}">Назад к списку</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form class="row g-3" th:action="@{/adblocks/bulk}" method="post" th:object="${form}">
+                <div class="col-md-3">
+                    <label class="form-label">С</label>
+                    <input class="form-control" type="date" th:field="*{from}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">По</label>
+                    <input class="form-control" type="date" th:field="*{to}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Канал</label>
+                    <select class="form-select" th:field="*{channelId}">
+                        <option value="">Все каналы</option>
+                        <option th:each="c : ${channels}" th:value="${c.id}" th:text="${c.name}"></option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Партнёр</label>
+                    <input class="form-control" type="text" th:field="*{partner}" placeholder="TechSoft">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Длительность, сек</label>
+                    <input class="form-control" type="number" min="15" step="15" th:field="*{durationSeconds}">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Количество</label>
+                    <input class="form-control" type="number" min="1" th:field="*{count}">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Доход за слот, ₽</label>
+                    <input class="form-control" type="number" step="0.01" min="0" th:field="*{revenue}">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button class="btn btn-primary w-100" type="submit">Разместить</button>
+                </div>
+            </form>
+            <div class="text-danger mt-2" th:if="${error}" th:text="${error}"></div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

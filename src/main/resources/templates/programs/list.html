@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог передач — ALEXEYSHOW</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <h1 class="mb-0">Передачи</h1>
+            <small class="text-muted">Каталог контента ALEXEYSHOW</small>
+        </div>
+        <div sec:authorize="hasAnyAuthority('ROLE_EDITOR','ROLE_ADMIN')">
+            <a class="btn btn-outline-primary" th:href="@{/programs/new}">Добавить передачу</a>
+        </div>
+    </div>
+
+    <form class="row g-2 mb-3">
+        <div class="col-md-4">
+            <select class="form-select" name="categoryId">
+                <option value="">Все категории</option>
+                <option th:each="c : ${categories}"
+                        th:value="${c.id}"
+                        th:selected="${selectedCategoryId} == ${c.id}"
+                        th:text="${c.name}"></option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <select class="form-select" name="presenterId">
+                <option value="">Все ведущие</option>
+                <option th:each="p : ${presenters}"
+                        th:value="${p.id}"
+                        th:selected="${selectedPresenterId} == ${p.id}"
+                        th:text="${p.fullName}"></option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select class="form-select" name="rating">
+                <option value="">Все рейтинги</option>
+                <option th:each="r : ${ratingsOptions}"
+                        th:value="${r}"
+                        th:selected="${rating} == ${r}"
+                        th:text="${r}"></option>
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button class="btn btn-primary" type="submit">Фильтр</button>
+        </div>
+    </form>
+
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead>
+                    <tr>
+                        <th>Название</th>
+                        <th>Ведущий</th>
+                        <th>Категория</th>
+                        <th>Длительность</th>
+                        <th>Рейтинг</th>
+                        <th sec:authorize="hasAnyAuthority('ROLE_EDITOR','ROLE_ADMIN')"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${programs.isEmpty()}">
+                        <td colspan="6" class="text-center text-muted">Нет передач</td>
+                    </tr>
+                    <tr th:each="p : ${programs}">
+                        <td>
+                            <div class="fw-semibold" th:text="${p.title}"></div>
+                            <div class="small text-muted text-truncate table-desc" style="max-width: 260px;" th:text="${p.description}"></div>
+                        </td>
+                        <td th:text="${p.presenter != null ? p.presenter.fullName : '-'}"></td>
+                        <td th:text="${p.category != null ? p.category.name : '-'}"></td>
+                        <td th:text="${p.durationMinutes != null ? p.durationMinutes + ' мин' : '-'}"></td>
+                        <td th:text="${p.rating}"></td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-light btn-open-invert" th:href="@{'/programs/' + ${p.id}}">Открыть</a>
+                            <a class="btn btn-sm btn-outline-primary" sec:authorize="hasAnyAuthority('ROLE_EDITOR','ROLE_ADMIN')" th:href="@{'/programs/' + ${p.id} + '/edit'}">Редактировать</a>
+                            <form sec:authorize="hasAnyAuthority('ROLE_EDITOR','ROLE_ADMIN')" th:action="@{'/programs/' + ${p.id} + '/delete'}" method="post" class="d-inline">
+                                <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Удалить передачу?')" type="submit">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

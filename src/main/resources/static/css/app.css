@@ -1,0 +1,153 @@
+body {
+    background: #131722;
+    color: #e7e9ef;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+}
+
+h1, h2, h3, .navbar-brand {
+    letter-spacing: 0.5px;
+}
+
+.card {
+    background-color: #151924;
+    border: 1px solid #232a3a;
+    border-radius: 14px;
+}
+
+.table {
+    color: #0f1724;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #f6f8fb !important;
+}
+
+.table thead {
+    background-color: #e9effa !important;
+}
+
+.table tbody tr:nth-child(odd) {
+    background-color: #f6f8fb !important;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #eef3fb !important;
+}
+
+.table > :not(caption) > * > * {
+    background-color: transparent !important;
+    border-color: #d6deec;
+}
+
+.table .table-desc {
+    color: #151c28 !important;
+    font-weight: 600;
+    opacity: 1 !important;
+}
+
+.table-desc {
+    color: #0b1422 !important;
+    opacity: 1 !important;
+}
+
+.table-accent,
+.form-check-label.table-accent,
+.small.table-accent,
+.text-muted.table-accent {
+    color: #0b1422 !important;
+    font-weight: 700;
+    opacity: 1 !important;
+}
+
+.badge-live {
+    background: linear-gradient(90deg, #ff5f6d, #ffc371);
+    color: #0f1116;
+    font-weight: 700;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #3a7bd5, #00d2ff);
+    border: none;
+}
+
+.btn-open-invert {
+    background-color: #0f1724;
+    color: #f5f7fb;
+    border-color: #0f1724;
+}
+
+.btn-open-invert:hover {
+    background-color: #f5f7fb;
+    color: #0f1724;
+    border-color: #f5f7fb;
+}
+
+.btn-outline-primary {
+    border-color: #3a7bd5;
+    color: #3a7bd5;
+}
+
+.navbar-dark {
+    background: #0b0e16 !important;
+}
+
+.text-muted,
+.small,
+small,
+label,
+.form-label,
+.form-check-label,
+legend {
+    color: #dfe8ff !important;
+}
+
+a {
+    color: #6bc9ff;
+}
+
+a:hover {
+    color: #b7e2ff;
+}
+
+.card-title {
+    color: #d8e3ff;
+}
+
+.display-6 {
+    color: #f2f6ff;
+}
+
+.admin-tasks li {
+    color: #dbe7ff;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    margin-bottom: 6px;
+}
+
+.accent-text {
+    color: #dbe7ff !important;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.badge-accent {
+    background-color: #4b576b;
+    color: #f7f9ff;
+}
+
+label,
+.form-label,
+.form-check-label {
+    color: #dfe8ff;
+}
+
+/* Повышаем читабельность вспомогательных подписей в таблицах на светлом фоне */
+.table .table-desc,
+.table .text-muted.table-desc,
+.table .small.table-desc,
+.table .form-check-label.table-accent {
+    color: #0a0d14 !important;
+    opacity: 1 !important;
+    font-weight: 700;
+}
